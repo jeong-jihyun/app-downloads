@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>앱 다운로드 · Portfolio Studio</title>
+<meta name="description" content="실행파일 · 안드로이드 APK · iOS · 크롬 확장 프로그램 다운로드" />
+<style>
+  :root {
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px;
+    --control-height: 40px; --touch-target: 44px;
+    --radius-control: 10px; --radius-card: 16px; --radius-pill: 999px;
+    --color-bg: #f5f7fb; --color-surface: #fff; --color-ink: #1a2233; --color-muted: #5b6678;
+    --color-border: #e3e8f0; --color-border-strong: #cfd7e3;
+    --color-primary: #2b59c3; --color-primary-soft: #e8eefb; --color-focus: #2b59c3;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--color-bg); color: var(--color-ink);
+    font: 15px/1.6 Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--color-primary); }
+  button, input, select { font: inherit; color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-8); }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-6); }
+  .brand { font-weight: 800; letter-spacing: -0.02em; font-size: 18px; color: var(--color-ink); text-decoration: none; white-space: nowrap; }
+  .brand b { color: var(--color-primary); }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--color-primary); margin: 0 0 var(--space-1); }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 var(--space-2); letter-spacing: -0.02em; }
+  .lead { color: var(--color-muted); margin: 0 0 var(--space-6); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
+    min-height: var(--control-height); padding: 0 var(--space-4); border-radius: var(--radius-control);
+    border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-ink);
+    font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer; white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--color-primary); }
+  .btn-primary { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+  .btn:focus-visible, .input:focus-visible, .chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+  .input {
+    min-height: var(--control-height); padding: 0 var(--space-3); border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-control); background: var(--color-surface); min-width: 0;
+  }
+  .toolbar .input { flex: 1 1 220px; }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-6); }
+  .chip {
+    min-height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 1px solid var(--color-border);
+    background: var(--color-surface); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .card {
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card);
+    padding: var(--space-4); scroll-margin-top: var(--space-6);
+  }
+  .card.hl { border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-soft); }
+  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
+  .card h2 { font-size: 17px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ver { color: var(--color-muted); font-size: 13px; white-space: nowrap; }
+  .files { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .files li, .card { min-width: 0; }
+  .file {
+    display: flex; align-items: center; gap: var(--space-3); min-height: var(--touch-target);
+    padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-control);
+    text-decoration: none; color: var(--color-ink);
+  }
+  .file:hover { border-color: var(--color-primary); background: var(--color-primary-soft); }
+  .kind { flex: none; font-size: 12px; font-weight: 700; padding: 2px var(--space-2); border-radius: var(--radius-pill); background: var(--color-primary-soft); color: var(--color-primary); }
+  .fname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+  .fmeta { flex: none; color: var(--color-muted); font-size: 12px; }
+  .older { margin-top: var(--space-3); font-size: 13px; }
+  .older summary { cursor: pointer; color: var(--color-muted); }
+  .older .files { margin-top: var(--space-2); }
+  .notes { color: var(--color-muted); font-size: 13px; margin: var(--space-2) 0 0; white-space: pre-wrap; max-height: 4.8em; overflow: hidden; }
+  .state { text-align: center; color: var(--color-muted); padding: var(--space-8) var(--space-4); background: var(--color-surface); border: 1px dashed var(--color-border-strong); border-radius: var(--radius-card); }
+  /* 관리 */
+  .manage { margin-top: var(--space-8); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: var(--space-4); }
+  .manage h2 { font-size: 17px; margin: 0 0 var(--space-1); }
+  .manage p { margin: 0 0 var(--space-3); color: var(--color-muted); font-size: 14px; }
+  .upload { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); margin-bottom: var(--space-4); }
+  .steps { margin: 0 0 var(--space-4); padding-left: 1.2em; font-size: 14px; color: var(--color-muted); }
+  .steps li + li { margin-top: var(--space-1); }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  footer { margin-top: var(--space-6); color: var(--color-muted); font-size: 12px; text-align: center; }
+
+  /* 반응형 표준(안드로이드 창 크기 기준): 폰(~599) · 펼친 폴드/태블릿(600~1023) · PC(1024~) */
+  @media (min-width: 600px) {
+    .wrap { padding: var(--space-8) var(--space-6); }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .upload { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; align-items: center; }
+    h1 { font-size: 32px; }
+  }
+  @media (min-width: 1024px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://personal-project-portfolio-pi.vercel.app/portfolio/">PORTFOLIO·<b>STUDIO</b></a>
+    <a class="btn" href="#manage">파일 올리기</a>
+  </header>
+
+  <p class="eyebrow">DOWNLOADS</p>
+  <h1>앱 다운로드</h1>
+  <p class="lead">실행파일 · 안드로이드 APK · iOS · 크롬 확장 프로그램을 내려받을 수 있습니다.</p>
+
+  <div class="toolbar">
+    <label class="sr" for="q" hidden>앱 검색</label>
+    <input id="q" class="input" type="search" placeholder="앱 이름으로 찾기" autocomplete="off" />
+  </div>
+  <div class="chips" id="kinds" role="group" aria-label="파일 종류"></div>
+
+  <div id="list" class="grid" aria-live="polite"></div>
+
+  <section class="manage" id="manage" aria-labelledby="manage-title">
+    <h2 id="manage-title">파일 올리기 · 관리</h2>
+    <p>파일은 GitHub 릴리스에 올립니다. 올리면 몇 분 안에 이 목록과 포트폴리오 화면에 자동으로 나타납니다.</p>
+    <div class="upload">
+      <select id="up-app" class="input" aria-label="앱 고르기"></select>
+      <input id="up-ver" class="input" placeholder="버전 (예: 1.0.0)" value="1.0.0" aria-label="버전" />
+      <a id="up-go" class="btn btn-primary" target="_blank" rel="noopener">GitHub에서 올리기 ↗</a>
+    </div>
+    <ol class="steps">
+      <li>앱과 버전을 고르고 <b>GitHub에서 올리기</b>를 누릅니다. 태그와 제목이 미리 채워진 화면이 열려요.</li>
+      <li>아래쪽 파일 넣는 칸에 실행파일(.exe)·APK(.apk)·iOS(.ipa)·크롬 확장(.zip)을 끌어다 놓습니다.</li>
+      <li><b>Publish release</b>를 누르면 끝입니다. 크롬 확장 zip은 파일 이름에 <code>chrome</code> 또는 <code>extension</code>을 넣으면 '크롬 확장'으로 표시돼요.</li>
+    </ol>
+    <div class="links">
+      <a class="btn" id="lnk-releases" target="_blank" rel="noopener">릴리스 전체 관리 ↗</a>
+      <a class="btn" id="lnk-apps" target="_blank" rel="noopener">앱 목록 고치기 ↗</a>
+      <a class="btn" id="lnk-actions" target="_blank" rel="noopener">목록 갱신 상태 ↗</a>
+    </div>
+  </section>
+
+  <footer id="updated"></footer>
+</div>
+
+<script>
+const REPO = 'jeong-jihyun/app-downloads';
+const GH = `https://github.com/${REPO}`;
+const KIND = { android: '안드로이드', ios: 'iOS', windows: '윈도우', mac: '맥', linux: '리눅스', chrome: '크롬 확장', zip: '압축 파일', file: '파일' };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const size = (n) => (n >= 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB');
+const day = (s) => (s ? new Date(s).toLocaleDateString('ko-KR', { year: 'numeric', month: 'short', day: 'numeric' }) : '');
+let data = { apps: [] }, apps = [], kind = '';
+
+function fileRow(f) {
+  return `<li><a class="file" href="${esc(f.url)}" download rel="noopener">
+    <span class="kind">${esc(KIND[f.kind] || '파일')}</span>
+    <span class="fname" title="${esc(f.name)}">${esc(f.name)}</span>
+    <span class="fmeta">${size(f.size)}</span></a></li>`;
+}
+
+function render() {
+  const q = $('#q').value.trim().toLowerCase();
+  const target = new URLSearchParams(location.search).get('app');
+  const shown = data.apps
+    .map((a) => ({ ...a, releases: a.releases.map((r) => ({ ...r, files: r.files.filter((f) => !kind || f.kind === kind) })).filter((r) => r.files.length) }))
+    .filter((a) => a.releases.length && (!q || a.name.toLowerCase().includes(q) || a.id.includes(q)));
+  if (!data.apps.length) {
+    $('#list').innerHTML = `<div class="state">아직 올린 파일이 없습니다. 아래 <a href="#manage">파일 올리기</a>에서 첫 파일을 올려 보세요.</div>`;
+    return;
+  }
+  if (!shown.length) { $('#list').innerHTML = `<div class="state">조건에 맞는 파일이 없습니다.</div>`; return; }
+  $('#list').innerHTML = shown.map((a) => {
+    const [latest, ...older] = a.releases;
+    return `<article class="card${a.portfolioSlug === target || a.id === target ? ' hl' : ''}" id="app-${esc(a.id)}">
+      <div class="card-head"><h2 title="${esc(a.name)}">${esc(a.name)}</h2><span class="ver">v${esc(latest.version)} · ${day(latest.publishedAt)}</span></div>
+      <ul class="files">${latest.files.map(fileRow).join('')}</ul>
+      ${latest.notes ? `<p class="notes">${esc(latest.notes)}</p>` : ''}
+      ${older.length ? `<details class="older"><summary>이전 버전 ${older.length}개</summary>${older.map((r) => `<p class="ver">v${esc(r.version)} · ${day(r.publishedAt)}</p><ul class="files">${r.files.map(fileRow).join('')}</ul>`).join('')}</details>` : ''}
+    </article>`;
+  }).join('');
+  if (target) document.getElementById(`app-${target}`)?.scrollIntoView({ block: 'start' });
+}
+
+function renderKinds() {
+  const present = new Set(data.apps.flatMap((a) => a.releases.flatMap((r) => r.files.map((f) => f.kind))));
+  const list = [['', '전체'], ...Object.entries(KIND).filter(([k]) => present.has(k))];
+  $('#kinds').innerHTML = list.map(([k, l]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k === kind}">${l}</button>`).join('');
+}
+
+function updateUploadLink() {
+  const id = $('#up-app').value, ver = $('#up-ver').value.trim().replace(/^v/, '') || '1.0.0';
+  const app = apps.find((a) => a.id === id);
+  $('#up-go').href = `${GH}/releases/new?tag=${encodeURIComponent(`${id}-v${ver}`)}&title=${encodeURIComponent(`${app ? app.name : id} v${ver}`)}`;
+}
+
+async function main() {
+  $('#lnk-releases').href = `${GH}/releases`;
+  $('#lnk-apps').href = `${GH}/edit/main/apps.json`;
+  $('#lnk-actions').href = `${GH}/actions`;
+  const nc = `?t=${Date.now()}`;
+  const [d, a] = await Promise.all([
+    fetch('downloads.json' + nc).then((r) => r.json()).catch(() => ({ apps: [] })),
+    fetch('apps.json' + nc).then((r) => r.json()).catch(() => ({ apps: [] })),
+  ]);
+  data = d; apps = a.apps || [];
+  $('#up-app').innerHTML = apps.map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+  const target = new URLSearchParams(location.search).get('app');
+  if (target && apps.some((x) => x.id === target || x.portfolioSlug === target)) $('#up-app').value = apps.find((x) => x.id === target || x.portfolioSlug === target).id;
+  updateUploadLink();
+  renderKinds(); render();
+  $('#updated').textContent = d.updatedAt ? `목록 갱신: ${new Date(d.updatedAt).toLocaleString('ko-KR')}` : '';
+}
+
+$('#q').addEventListener('input', render);
+$('#kinds').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; kind = b.dataset.k; renderKinds(); render(); });
+$('#up-app').addEventListener('change', updateUploadLink);
+$('#up-ver').addEventListener('input', updateUploadLink);
+main();
+</script>
+</body>
+</html>

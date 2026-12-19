@@ -1,0 +1,55 @@
+name: 다운로드 목록 갱신
+
+on:
+  release:
+    types: [published, edited, deleted, unpublished]
+  push:
+    branches: [main]
+    paths: [apps.json, index.html, scripts/**, .github/workflows/**]
+  schedule:
+    - cron: '17 */6 * * *' # 6시간마다 다운로드 수 갱신
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-downloads
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 릴리스 → downloads.json
+        run: node scripts/build-downloads.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: 바뀌었으면 저장
+        run: |
+          if git diff --quiet downloads.json; then echo "변경 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads.json
+          git commit -m "다운로드 목록 갱신"
+          git push
+      - name: 홈페이지 파일 준비
+        run: |
+          mkdir -p _site
+          cp index.html downloads.json apps.json _site/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
