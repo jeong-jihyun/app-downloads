@@ -1,5 +1,32 @@
 {
   "repo": "jeong-jihyun/app-downloads",
-  "updatedAt": "2026-12-20T00:34:49.532Z",
-  "apps": []
+  "updatedAt": "2026-12-20T06:24:02.644Z",
+  "apps": [
+    {
+      "id": "store-waiting-qr-call-service",
+      "name": "store-waiting-qr-call-service",
+      "portfolioSlug": "store-waiting-qr-call-service",
+      "releases": [
+        {
+          "tag": "store-waiting-qr-call-service-v1.0.0",
+          "version": "1.0.0",
+          "title": "store-waiting-qr-call-service v1.0.0",
+          "notes": "",
+          "prerelease": false,
+          "publishedAt": "2026-12-20T02:41:52Z",
+          "url": "https://github.com/jeong-jihyun/app-downloads/releases/tag/store-waiting-qr-call-service-v1.0.0",
+          "files": [
+            {
+              "name": "nextcall-store.2.apk",
+              "kind": "android",
+              "size": 67491837,
+              "url": "https://github.com/jeong-jihyun/app-downloads/releases/download/store-waiting-qr-call-service-v1.0.0/nextcall-store.2.apk",
+              "downloads": 3,
+              "updatedAt": "2026-12-20T02:41:50Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
