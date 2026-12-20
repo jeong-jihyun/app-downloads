@@ -43,13 +43,20 @@ const ids = [...byId.keys()].sort((a, b) => b.length - a.length);
 for (const r of releases) {
   if (r.draft) continue;
   const tag = r.tag_name;
-  const id = ids.find((i) => tag === i || tag.startsWith(`${i}-v`) || tag.startsWith(`${i}@`));
+  // 포트폴리오 관리자에서 등록한 릴리스는 본문에 <!-- portfolio:slug --> 가 있다
+  const marked = (r.body || '').match(/<!--\s*portfolio:([a-z0-9-]+)\s*-->/)?.[1];
+  if (marked && !byId.has(marked)) {
+    byId.set(marked, { id: marked, name: (r.name || marked).replace(/\s+v[0-9][^\s]*$/, ''), portfolioSlug: marked, releases: [] });
+    ids.push(marked);
+    ids.sort((a, b) => b.length - a.length);
+  }
+  const id = marked || ids.find((i) => tag === i || tag.startsWith(`${i}-v`) || tag.startsWith(`${i}@`));
   const version = id ? tag.slice(id.length).replace(/^[-@]v?/, '') || r.name || tag : tag;
   const entry = {
     tag,
     version,
     title: r.name || tag,
-    notes: (r.body || '').slice(0, 2000),
+    notes: (r.body || '').replace(/<!--[\s\S]*?-->/g, '').trim().slice(0, 2000),
     prerelease: r.prerelease,
     publishedAt: r.published_at,
     url: r.html_url,
